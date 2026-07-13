@@ -1,0 +1,127 @@
+% !TEX program = xelatex
+\documentclass[UTF8,zihao=-4,fontset=fandol]{ctexart}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\definecolor{accent}{HTML}{176B87}
+\definecolor{muted}{HTML}{5F6B73}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\setlist{nosep,leftmargin=2em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{天气过程诊断分析}
+\fancyhead[R]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+
+\newcommand{\placeholderfigure}[2]{%
+  \IfFileExists{#1}{\includegraphics[width=0.94\textwidth]{#1}}{%
+    \fbox{\parbox[c][5cm][c]{0.88\textwidth}{\centering
+      图件尚未生成\\[0.4em]
+      \texttt{\detokenize{#1}}\\[0.4em]
+      #2}}}}
+
+\title{2020年江淮梅雨期天气过程诊断分析}
+\author{姓名：\underline{\hspace{4cm}}\quad 学号：\underline{\hspace{4cm}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文利用 ERA5 等压面再分析资料和逐日降水资料，对研究时段内的天气过程进行事件识别、强弱阶段对比与典型日三维诊断。摘要应简要写明研究区域、主要变量、峰值时段、关键天气系统配置和结论适用范围。
+
+\noindent\textbf{关键词：} ERA5；天气过程；水汽输送；垂直运动；环流配置
+\end{abstract}
+
+\section{研究问题}
+
+明确天气现象、分析时段、目标区域和需要检验的天气系统。将问题写成可以被图件或统计量回答的形式，而不是预设结论。
+
+\section{数据与方法}
+
+\subsection{数据来源}
+
+记录数据集名称、提供方、版本、访问日期和下载链接。ERA5 数据可从
+\href{https://cds.climate.copernicus.eu/}{Copernicus Climate Data Store} 获取。个人 API Token 只保存在本机
+\texttt{\$HOME/.cdsapirc}，不得写入论文或代码仓库。
+
+\begin{table}[htbp]
+  \centering
+  \caption{核心变量与诊断目的}
+  \begin{tabular}{lll}
+    \toprule
+    层次 & 变量 & 主要用途 \\
+    \midrule
+    850 hPa & 风、比湿 & 低空急流与水汽输送 \\
+    500 hPa & 位势高度、风、垂直速度 & 槽脊、切变与上升运动 \\
+    200 hPa & 位势高度、风 & 高空急流和环流配置 \\
+    地面 & 逐日降水 & 活动时段与代表日识别 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{处理方法}
+
+写明日值算法、区域平均权重、活动日阈值、强弱合成样本数、单位换算和代表日选择原则。个例百分位分类不能直接称为气候异常。
+
+\section{事件识别}
+
+\begin{figure}[htbp]
+  \centering
+  \placeholderfigure{figures/01_precipitation_timeline.png}{放置目标区域逐日降水与活动阶段图}
+  \caption{目标区域逐日降水与活动阶段。}
+  \label{fig:timeline}
+\end{figure}
+
+根据图~\ref{fig:timeline} 报告累计量、峰值日期、活动阶段和间歇阶段。每个数字都应来自可复现的统计文件。
+
+\section{环流诊断}
+
+\subsection{活动日与弱日对比}
+
+\begin{figure}[htbp]
+  \centering
+  \placeholderfigure{figures/02_500hpa_composites.png}{放置 500 hPa 活动日、弱日及差值合成图}
+  \caption{500 hPa 环流合成对比。}
+\end{figure}
+
+\subsection{典型日三维配置}
+
+\begin{figure}[htbp]
+  \centering
+  \placeholderfigure{figures/05_case_three_levels.png}{放置 850、500 和 200 hPa 三层配置图}
+  \caption{典型日三层环流配置。}
+\end{figure}
+
+按“水汽供应—低层辐合或锋区—中层触发—上升运动—降水响应”的顺序串联证据。仅在真实计算散度后使用“高层辐散”等定量表述。
+
+\section{结论与局限}
+
+\begin{enumerate}
+  \item 用一句话概括事件事实并引用对应图表。
+  \item 概括活动阶段与弱阶段的环流差异。
+  \item 概括典型日的三维机制，并说明证据边界。
+\end{enumerate}
+
+局限至少包括时间分辨率、缺失变量、阈值敏感性和是否使用气候态。相关不等于因果，单次天气过程也不能替代气候结论。
+
+\section*{复现信息}
+
+\begin{itemize}
+  \item 配置文件：\texttt{case-config.yml}
+  \item 统计文件：\texttt{analysis\_summary.json}
+  \item 代码版本：填写 Git commit
+  \item 数据访问日期：填写 YYYY-MM-DD
+\end{itemize}
+
+\end{document}

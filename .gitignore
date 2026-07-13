@@ -3,9 +3,17 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+.cdsapirc
 data/
 output/
+build/
 *.nc
 *.grib
 *.grb
+*.zip
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.pdf
 *.log
