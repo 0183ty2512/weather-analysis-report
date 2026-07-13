@@ -1,0 +1,52 @@
+case:
+  name: "2020 Yangtze-Huaihe Meiyu"
+  start: "2020-06-01"
+  end: "2020-07-31"
+  case_date: "auto"
+
+pressure_data:
+  path: "data/era5_pressure_levels.nc"
+  coordinates:
+    time: "valid_time"
+    level: "pressure_level"
+    latitude: "latitude"
+    longitude: "longitude"
+  variables:
+    geopotential: "z"
+    u_wind: "u"
+    v_wind: "v"
+    vertical_velocity: "w"
+    specific_humidity: "q"
+  geopotential_is_height: false
+
+precipitation:
+  path: "data/cpc_precip_2020.nc"
+  coordinates:
+    time: "time"
+    latitude: "lat"
+    longitude: "lon"
+  variable: "precip"
+  daily_reduction: "mean"
+  scale_to_mm: 1.0
+
+regions:
+  target:
+    latitude: [28.0, 32.0]
+    longitude: [110.0, 122.0]
+  map:
+    latitude: [15.0, 55.0]
+    longitude: [70.0, 140.0]
+
+diagnostics:
+  levels_hpa: [850, 500, 200]
+  event_percentile: 75
+  weak_percentile: 25
+  min_event_days: 2
+  wpsh_height_gpm: 5880
+  vector_stride: 8
+
+output_dir: "output"
+report:
+  title: "2020年江淮梅雨期天气过程诊断分析"
+  author: ""
+  data_source_note: "ERA5 pressure-level reanalysis and CPC daily precipitation"

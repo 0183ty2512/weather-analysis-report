@@ -1,0 +1,4 @@
+interface:
+  display_name: "天气过程分析报告"
+  short_description: "从再分析资料快速完成天气诊断、图件制作与报告初稿"
+  default_prompt: "Use $weather-analysis-report to turn my ERA5 case data into a checked weather-process analysis report."

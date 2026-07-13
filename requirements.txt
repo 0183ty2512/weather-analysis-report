@@ -1,0 +1,4 @@
+matplotlib>=3.8
+netCDF4>=1.6
+numpy>=1.26
+PyYAML>=6.0
